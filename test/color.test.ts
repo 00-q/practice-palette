@@ -7,10 +7,12 @@ describe('parseHex', () => {
   it('reads the three parts, in any case', () => {
     assert.deepEqual(parseHex('#1f6feb'), [31, 111, 235]);
     assert.deepEqual(parseHex('#FFFFFF'), [255, 255, 255]);
+    assert.deepEqual(parseHex('#abc'), [170, 187, 204]);
+    assert.deepEqual(parseHex('#FFF'), [255, 255, 255]);
   });
 
   it('refuses what is no color', () => {
-    for (const text of ['', '1f6feb', '#1f6fe', '#1f6febff', '#gggggg']) {
+    for (const text of ['', '1f6feb', '#ab', '#abcd', 'abc', '#1f6fe', '#1f6febff', '#gggggg']) {
       assert.throws(() => parseHex(text), ColorError, text);
     }
   });
